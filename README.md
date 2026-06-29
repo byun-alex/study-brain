@@ -1,4 +1,4 @@
-# study-brain — an LLM-maintained study wiki (case study)
+# study-brain: an LLM-maintained study wiki (case study)
 
 > **Why this is a case study, not a code dump.** The vault holds copyrighted course material, so the repo is closed. This is the **architecture** of the system, how an AI assistant turns raw lecture material into a review-ready knowledge base, but without the course content.
 
@@ -35,7 +35,7 @@ A custom **`ingest-course-week` skill** processes one teaching week end to end:
 4. Answer any questions in the source, linking each to the concept it tests.
 5. Update the week page, course overview, index, hot-cache, and log.
 
-A single ingest touches 5–15 pages, that bookkeeping is the assistant's job, not the human's.
+A single ingest touches 5 to 15 pages, that bookkeeping is the assistant's job, not the human's.
 
 ## Design details worth noting
 
@@ -52,4 +52,4 @@ A single ingest touches 5–15 pages, that bookkeeping is the assistant's job, n
 - A **custom ingest skill** that runs a multi-step pipeline and does its own bookkeeping across many files.
 - **Reliability guardrails** for AI-generated knowledge: source-of-truth files, conflict rules, explicit uncertainty flags.
 
-*Part of a set of AI-augmented knowledge bases — see also the [second-brain-system](https://github.com/byun-alex/second-brain-system) case study and [claude-session-continuity](https://github.com/byun-alex/claude-session-continuity) (open source).*
+*Part of a set of AI-augmented knowledge bases, see also the [second-brain-system](https://github.com/byun-alex/second-brain-system) case study and [claude-session-continuity](https://github.com/byun-alex/claude-session-continuity) (open source).*
