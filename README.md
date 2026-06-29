@@ -1,14 +1,14 @@
 # study-brain — an LLM-maintained study wiki (case study)
 
-> **Why this is a case study, not a code dump.** The vault holds copyrighted course material, so the repo is closed. This is the **architecture** of the system — how an AI assistant turns raw lecture material into a review-ready knowledge base — without the course content.
+> **Why this is a case study, not a code dump.** The vault holds copyrighted course material, so the repo is closed. This is the **architecture** of the system, how an AI assistant turns raw lecture material into a review-ready knowledge base, but without the course content.
 
-A study system where **the human curates sources and asks questions, and the AI writes and maintains the entire wiki.** The goal: turn raw slides and transcripts into **concise, review-ready notes where every practice/lab/exam question is answered and linked to the concept it tests** — written for a complete beginner, from first principles.
+A study system where **the human curates sources and asks questions, and the AI writes and maintains the entire wiki.** The goal: turn raw slides and transcripts into **concise, review-ready notes where every practice/lab/exam question is answered and linked to the concept it tests**, written for a complete beginner, from first principles.
 
 ---
 
 ## The core idea
 
-Most note-taking AI is one-shot: ask, get an answer, lose it. This is the opposite — a **maintained, compounding wiki** with a strict schema, where every exploration is filed back so knowledge accumulates instead of evaporating. A `CLAUDE.md` schema defines the structure and the division of labour: the human directs sourcing and emphasis; the assistant does all the summarising, cross-referencing, and bookkeeping.
+Most note-taking AI is one-shot: ask, get an answer, lose it. This is the opposite it's a **maintained, compounding wiki** with a strict schema, where every exploration is filed back so knowledge accumulates instead of evaporating. A `CLAUDE.md` schema defines the structure and the division of labour: the human directs sourcing and emphasis; the assistant does all the summarising, cross-referencing, and bookkeeping.
 
 ## Three layers
 
@@ -16,7 +16,7 @@ Most note-taking AI is one-shot: ask, get an answer, lose it. This is the opposi
 <COURSE>/
 ├── raw/          ← immutable sources: slides, transcripts, past papers (AI reads, never edits)
 ├── (wiki)        ← everything the AI generates:
-│   ├── notes.md      ← the beginner study read — all weeks, plain-English, from scratch
+│   ├── notes.md      ← the beginner study read, all weeks, plain-English, from scratch
 │   ├── concepts/     ← atomic concept cards, each with a "Tested by" backlink
 │   ├── questions/    ← every question answered + linked to the concept it tests
 │   └── weeks/        ← per-week review surfaces
@@ -35,13 +35,13 @@ A custom **`ingest-course-week` skill** processes one teaching week end to end:
 4. Answer any questions in the source, linking each to the concept it tests.
 5. Update the week page, course overview, index, hot-cache, and log.
 
-A single ingest touches 5–15 pages — that bookkeeping is the assistant's job, not the human's.
+A single ingest touches 5–15 pages, that bookkeeping is the assistant's job, not the human's.
 
 ## Design details worth noting
 
-- **Strict schema as a contract.** YAML frontmatter on every page, kebab-case naming, wikilinks as citations — so the vault stays queryable and consistent as it grows.
+- **Strict schema as a contract.** YAML frontmatter on every page, kebab-case naming, wikilinks as citations so the vault stays queryable and consistent as it grows.
 - **Source-of-truth discipline.** A single deadline tracker per course; "ask what's due → read only that file." Uncertain answers are flagged for the human to verify, never presented as fact.
-- **Beginner-first, always.** The notes assume zero prior knowledge and explain by analogy — the assistant fills definition gaps itself and marks what it added.
+- **Beginner-first, always.** The notes assume zero prior knowledge and explain by analogy, the assistant fills definition gaps itself and marks what it added.
 - **Knowledge compounds.** Reusable answers are filed back into the wiki as pages, so explorations don't die in chat.
 
 ---
